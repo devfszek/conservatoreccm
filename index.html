@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conservatore | Escola de Música</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .gold {
+      color: #c9963b;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 99;
+      padding: 18px 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #e8e8e8;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #c9963b;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 90px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 42%, rgba(0,0,0,0.25) 100%),
+        url("https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=1600&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero-logo {
+      width: 155px;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 0 15px rgba(255,255,255,0.22));
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      color: #c9963b;
+      letter-spacing: 5px;
+      font-size: 1rem;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: #d2d2d2;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 34px;
+      max-width: 560px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d8a247, #a87522);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(201, 150, 59, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(201, 150, 59, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid #c9963b;
+      color: #c9963b;
+    }
+
+    .btn-outline:hover {
+      background: #c9963b;
+      color: #000;
+      transform: translateY(-4px);
+    }
+
+    section {
+      padding: 95px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title span {
+      color: #c9963b;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 500;
+      margin-top: 12px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+
+    .about-text span {
+      color: #c9963b;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+    }
+
+    .about-text h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 15px 0 22px;
+    }
+
+    .about-text p {
+      color: #cfcfcf;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .plans {
+      background: radial-gradient(circle at center, rgba(201,150,59,0.10), transparent 55%);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .plan-card {
+      background: rgba(12,12,12,0.9);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,150,59,0.16), transparent 45%);
+      opacity: 0;
+      transition: 0.35s;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(201,150,59,0.8);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .plan-card:hover::before {
+      opacity: 1;
+    }
+
+    .plan-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .plan-icon {
+      width: 62px;
+      height: 62px;
+      border: 2px solid #c9963b;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      color: #c9963b;
+      font-size: 1.5rem;
+    }
+
+    .plan-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.85rem;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .price small {
+      font-size: 1rem;
+      color: #cfcfcf;
+      font-weight: 400;
+    }
+
+    .plan-card ul {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .plan-card li {
+      color: #d8d8d8;
+      margin-bottom: 13px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .plan-card li::before {
+      content: "✓";
+      color: #c9963b;
+      font-weight: 800;
+    }
+
+    .features {
+      padding-top: 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding-top: 42px;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .feature .icon {
+      font-size: 2rem;
+      color: #c9963b;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #bfbfbf;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: 0.35s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+      filter: brightness(1.12);
+    }
+
+    .contact {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    .footer-brand img {
+      width: 140px;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand h2 {
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+      font-size: 2.1rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      color: #cfcfcf;
+    }
+
+    .contact-box {
+      border-left: 1px solid rgba(255,255,255,0.15);
+      padding-left: 55px;
+    }
+
+    .contact-box span {
+      color: #c9963b;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .contact-box .btn {
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #080808;
+      text-align: center;
+      color: #aaa;
+      padding: 24px 0;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.09);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        text-align: center;
+        background:
+          linear-gradient(rgba(0,0,0,0.86), rgba(0,0,0,0.92)),
+          url("https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=1600&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-content {
+        margin: auto;
+      }
+
+      .hero-logo {
+        width: 130px;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plans-grid,
+      .features-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        border-left: none;
+        padding-left: 0;
+        text-align: center;
+      }
+
+      .contact-box .btn {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Logo Conservatore">
+        <span>Conservatore</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#planos">Planos</a>
+        <a href="#ambiente">Ambiente</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content">
+        <img src="logo.png" alt="Logo Conservatore" class="hero-logo">
+
+        <h1>Conservatore</h1>
+        <div class="subtitle">Escola de Música</div>
+
+        <p>
+          Desenvolva sua musicalidade com uma escola feita para quem vive a música.
+          Aulas práticas, acompanhamento profissional e evolução real no seu instrumento.
+        </p>
+
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://wa.me/559285991055?text=Olá! Tenho interesse nas aulas da Conservatore." target="_blank">
+            💬 Faça sua matrícula
+          </a>
+
+          <a class="btn btn-outline" href="https://instagram.com/conservatore_ccm" target="_blank">
+            📷 @conservatore_ccm
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="sobre">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1400&auto=format&fit=crop" alt="Ambiente musical com piano">
+      </div>
+
+      <div class="about-text">
+        <span>Sobre a Conservatore</span>
+        <h2>Transforme paixão em habilidade</h2>
+
+        <p>
+          Na Conservatore, acreditamos que a música transforma vidas.
+          Nossas aulas são focadas no desenvolvimento técnico, criatividade e expressão musical.
+        </p>
+
+        <p>
+          Seja você iniciante ou avançado, temos planos ideais para acelerar sua evolução
+          com acompanhamento profissional e metodologia prática.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" id="planos">
+    <div class="container">
+      <div class="section-title">
+        <span>Nossos Planos</span>
+        <h2>Escolha o plano ideal<br>para sua evolução musical</h2>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-icon">🎵</div>
+          <h3>Plano Básico</h3>
+          <div class="price">R$ 200<small>,00</small></div>
+
+          <ul>
+            <li>1 aula por semana</li>
+            <li>Duração de 1 hora por aula</li>
+            <li>Ideal para iniciantes</li>
+          </ul>
+
+          <a class="btn btn-primary" href="https://wa.me/559285991055?text=Olá! Tenho interesse no Plano Básico da Conservatore." target="_blank">
+            Quero esse plano
+          </a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-icon">🎼</div>
+          <h3>Plano Intermediário</h3>
+          <div class="price">R$ 300<small>,00</small></div>
+
+          <ul>
+            <li>2 aulas por semana</li>
+            <li>Duração de 1 hora por aula</li>
+            <li>Evolução mais rápida</li>
+          </ul>
+
+          <a class="btn btn-primary" href="https://wa.me/559285991055?text=Olá! Tenho interesse no Plano Intermediário da Conservatore." target="_blank">
+            Quero esse plano
+          </a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-icon">⭐</div>
+          <h3>Plano Intensivo</h3>
+          <div class="price">R$ 600<small>,00</small></div>
+
+          <ul>
+            <li>5 aulas na semana</li>
+            <li>Duração de 1 mês</li>
+            <li>Foco total na evolução</li>
+          </ul>
+
+          <a class="btn btn-primary" href="https://wa.me/559285991055?text=Olá! Tenho interesse no Plano Intensivo da Conservatore." target="_blank">
+            Quero esse plano
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature">
+        <div class="icon">🎓</div>
+        <h3>Professores qualificados</h3>
+        <p>Profissionais experientes e apaixonados pelo ensino.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🎶</div>
+        <h3>Metodologia moderna</h3>
+        <p>Aulas práticas e dinâmicas focadas em resultados.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📈</div>
+        <h3>Evolução constante</h3>
+        <p>Acompanhamento pensado para o crescimento do aluno.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🖤</div>
+        <h3>Paixão pela música</h3>
+        <p>Mais que uma escola, uma comunidade musical.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambiente">
+    <div class="container">
+      <div class="section-title">
+        <span>Ambiente</span>
+        <h2>Viva a música</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?q=80&w=1200&auto=format&fit=crop" alt="Bateria em estúdio">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop" alt="Guitarras em ambiente musical">
+        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1200&auto=format&fit=crop" alt="Microfone de gravação">
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="container contact-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo Conservatore">
+        <h2>Conservatore</h2>
+        <p>Comece sua jornada musical hoje mesmo.</p>
+      </div>
+
+      <div class="contact-box">
+        <span>Fale conosco</span>
+
+        <a class="btn btn-primary" href="https://wa.me/559285991055?text=Olá! Quero saber mais sobre as aulas da Conservatore." target="_blank">
+          💬 +55 92 8599-1055
+        </a>
+
+        <a class="btn btn-outline" href="https://instagram.com/conservatore_ccm" target="_blank">
+          📷 @conservatore_ccm
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Conservatore Escola de Música. Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
